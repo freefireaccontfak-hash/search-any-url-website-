@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>search eny url</title>
+  <style>
+     *{
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+       outline: none;
+       border: none;
+  padding: 12px 28px;
+  width: 180px;
+     }
+     body{
+       min-height: 100vh;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       outline: none;
+       background-color: lightblue;
+       width: 200%;
+       height: 200%;
+     }
+     .searchBtn{
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+       outline: none;
+       border: none;
+  padding: 12px 28px;
+  width: 218px;
+  border-radius: 8px;
+  justify-content: space-between;
+     }
+     input{
+       border-radius: 12px;
+       padding: 28px;
+       width: 300px;
+       height: 30px;
+       justify-content: space-between;
+     }
+     button:hover{
+       
+  background: #eaeaea;
+  color:#0f172a; 
+     }
+     *:hover{
+       transition: .4s;
+     }
+     button{
+      padding: 8px 14px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #0ea5e9;
+  background: transparent;
+  border: 1px solid white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  width: 45px;
+  height: 45px;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+  }
+  </style>
+</head>
+<body>
+ <div class="searchBtn">
+   <input type="text" placeholder="Enter Any Url">
+ </div> 
+ <div>
+   <button>🔎</button>
+ </div>
+ <script>
+   const input = document.querySelector('input');
+const button = document.querySelector('button');
+
+button.addEventListener('click', () => {
+  let url = input.value.trim();
+
+  // Agar user https:// na likhe to automatically add ho jaye
+  if (
+    !url.startsWith('http://') &&
+    !url.startsWith('https://')
+  ) {
+    url = 'https://' + url;
+  }
+
+  // Website open karega
+  window.open(url, '_blank');
+});
+ </script>
+</body>
+</html>
